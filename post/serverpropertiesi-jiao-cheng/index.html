@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<link rel="stylesheet" href="/styles/main.min.css">
+
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css">
+
+
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+
+
+
+<style>:root { --heatmap-color: #009900; }</style>
+
+
+
+<style>
+  .theme-toggle-sun  { display: flex; }
+  .theme-toggle-moon { display: none; }
+  :root.theme-light .theme-toggle-sun  { display: none; }
+  :root.theme-light .theme-toggle-moon { display: flex; }
+</style>
+
+
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('flavor-theme');
+      var theme = saved || 'dark';
+      if (theme === 'light') {
+        document.documentElement.classList.add('theme-light');
+      }
+    } catch (e) { }
+  })();
+</script>
+  <meta name="generator" content="Gridea Pro 1.2.2">
+  <title>服务器配置文件server.properties配置教程 | CannY&#39;s Blog</title>
+  
+<meta property="og:title" content="服务器配置文件server.properties配置教程" />
+<meta property="og:type" content="article" />
+
+<meta property="og:image" content="https://cloud.chenyijssj.cn/view.php?hash=848815f28570ad7f518ea05ebd9c6fa9&amp;type=png" />
+
+
+<meta name="description" content="server.properties 是储存多人游戏（Minecraft或Minecraft Classic）服务器所有设置的文件。 在编辑 server.properties 时，行之间的顺序可以打乱，但文件结构不能改变。每一行的等号之前的文本为变量名，你不应该修改这些内容。等号后面为变量的值，你可以按照规则自行编辑。以 # 开头的行为注&amp;hellip;">
+<meta name="keywords" content="CannY，CannYX，chenyijssj">
+<link rel="canonical" href="https://chenyijssj.cn/post/serverpropertiesi-jiao-cheng/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"服务器配置文件server.properties配置教程","url":"https://chenyijssj.cn/post/serverpropertiesi-jiao-cheng/","description":"server.properties 是储存多人游戏（Minecraft或Minecraft Classic）服务器所有设置的文件。 在编辑 server.properties 时，行之间的顺序可以打乱，但文件结构不能改变。每一行的等号之前的文本为变量名，你不应该修改这些内容。等号后面为变量的值，你可以按照规则自行编辑。以 # 开头的行为注\u0026hellip;","image":"https://cloud.chenyijssj.cn/view.php?hash=848815f28570ad7f518ea05ebd9c6fa9\u0026type=png","datePublished":"2026-11-29T06:32:48Z","dateModified":"2026-11-29T06:32:48Z","author":{"@type":"Person","name":"CannY's Blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"CannY's Blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://chenyijssj.cn","name":"CannY's Blog","position":1},{"@type":"ListItem","item":"https://chenyijssj.cn/post/serverpropertiesi-jiao-cheng/","name":"服务器配置文件server.properties配置教程","position":2}]}</script>
+<meta property="og:title" content="服务器配置文件server.properties配置教程">
+<meta property="og:description" content="server.properties 是储存多人游戏（Minecraft或Minecraft Classic）服务器所有设置的文件。 在编辑 server.properties 时，行之间的顺序可以打乱，但文件结构不能改变。每一行的等号之前的文本为变量名，你不应该修改这些内容。等号后面为变量的值，你可以按照规则自行编辑。以 # 开头的行为注&amp;hellip;">
+<meta property="og:url" content="https://chenyijssj.cn/post/serverpropertiesi-jiao-cheng/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CannY's Blog">
+<meta property="og:image" content="https://cloud.chenyijssj.cn/view.php?hash=848815f28570ad7f518ea05ebd9c6fa9&amp;type=png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://chenyijssj.cn/post/serverpropertiesi-jiao-cheng/">
+<meta name="twitter:title" content="服务器配置文件server.properties配置教程">
+<meta name="twitter:description" content="server.properties 是储存多人游戏（Minecraft或Minecraft Classic）服务器所有设置的文件。 在编辑 server.properties 时，行之间的顺序可以打乱，但文件结构不能改变。每一行的等号之前的文本为变量名，你不应该修改这些内容。等号后面为变量的值，你可以按照规则自行编辑。以 # 开头的行为注&amp;hellip;">
+<meta name="twitter:image" content="https://cloud.chenyijssj.cn/view.php?hash=848815f28570ad7f518ea05ebd9c6fa9&amp;type=png">
+</head>
+<body class="flavor-theme">
+
+  <header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <div class="top-bar">
+
+      
+      <div class="top-bar__left">
+        
+        <a href="https://chenyijssj.cn" class="site-avatar-link" aria-label="返回首页">
+          <img class="site-avatar" src="https://cloud.chenyijssj.cn/view.php?hash=4ee988a33cf6331861d265c22fb030b7&amp;type=jpg" alt="CannY&#39;s Blog" />
+        </a>
+        
+        <a href="https://chenyijssj.cn" class="site-name-link">CannY&#39;s Blog</a>
+      </div>
+
+      
+      <nav class="top-bar__nav" id="sectionBar">
+        
+        
+        <a class="nav-item" href="/">🏠首页</a>
+        
+        <a class="nav-item" href="/memos">✨闪念</a>
+        
+        <a class="nav-item" href="https://chenyijssj.cn/post/MC-download">🌎MC基岩版下载</a>
+        
+        <a class="nav-item" href="/tags">🏷️标签</a>
+        
+        <a class="nav-item" href="/archives">📑归档</a>
+        
+        <a class="nav-item" href="/post/about">👨‍💻关于</a>
+        
+        <a class="nav-item" href="/links">🔗友链</a>
+        
+        <a class="nav-item" href="https://www.travellings.cn/go.html">🚇开往</a>
+        
+        
+      </nav>
+
+      
+      <div class="top-bar__right">
+        <button class="btn-icon btn-search search-btn" id="btnSearch" type="button" aria-label="搜索">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <button class="btn-icon theme-toggle theme-toggle-sun" id="themeToggleSun" type="button"
+          aria-label="切换到浅色模式">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 1C12.5523 1 13 1.44772 13 2V4C13 4.55228 12.5523 5 12 5C11.4477 5 11 4.55228 11 4V2C11 1.44772 11.4477 1 12 1Z"></path>
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M7 12C7 9.23858 9.23858 7 12 7C14.7614 7 17 9.23858 17 12C17 14.7614 14.7614 17 12 17C9.23858 17 7 14.7614 7 12ZM12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9Z"></path>
+            <path d="M13 20C13 19.4477 12.5523 19 12 19C11.4477 19 11 19.4477 11 20V22C11 22.5523 11.4477 23 12 23C12.5523 23 13 22.5523 13 22V20Z"></path>
+            <path d="M4.22282 4.22289C4.61335 3.83236 5.24651 3.83236 5.63704 4.22289L7.04704 5.63289C7.43756 6.02341 7.43756 6.65658 7.04704 7.0471C6.65651 7.43762 6.02335 7.43762 5.63283 7.0471L4.22282 5.6371C3.8323 5.24658 3.8323 4.61341 4.22282 4.22289Z"></path>
+            <path d="M18.367 16.9529C17.9765 16.5623 17.3433 16.5623 16.9528 16.9529C16.5623 17.3434 16.5623 17.9766 16.9528 18.3671L18.3628 19.7771C18.7533 20.1676 19.3865 20.1676 19.777 19.7771C20.1675 19.3866 20.1675 18.7534 19.777 18.3629L18.367 16.9529Z"></path>
+            <path d="M1 12C1 11.4477 1.44772 11 2 11H4C4.55228 11 5 11.4477 5 12C5 12.5523 4.55228 13 4 13H2C1.44772 13 1 12.5523 1 12Z"></path>
+            <path d="M20 11C19.4477 11 19 11.4477 19 12C19 12.5523 19.4477 13 20 13H22C22.5523 13 23 12.5523 23 12C23 11.4477 22.5523 11 22 11H20Z"></path>
+            <path d="M7.04704 16.9529C7.43756 17.3434 7.43756 17.9766 7.04704 18.3671L5.63704 19.7771C5.24651 20.1676 4.61335 20.1676 4.22282 19.7771C3.8323 19.3866 3.8323 18.7534 4.22283 18.3629L5.63283 16.9529C6.02335 16.5623 6.65651 16.5623 7.04704 16.9529Z"></path>
+            <path d="M19.777 5.6371C20.1675 5.24657 20.1675 4.61341 19.777 4.22289C19.3865 3.83236 18.7533 3.83236 18.3628 4.22289L16.9528 5.63289C16.5623 6.02341 16.5623 6.65658 16.9528 7.0471C17.3433 7.43762 17.9765 7.43762 18.367 7.0471L19.777 5.6371Z"></path>
+          </svg>
+        </button>
+        <button class="btn-icon theme-toggle theme-toggle-moon" id="themeToggleMoon" type="button"
+          aria-label="切换到深色模式">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C10.0222 2 8.08879 2.58649 6.4443 3.6853C4.79981 4.78412 3.51809 6.3459 2.76121 8.17317C2.00433 10.0004 1.8063 12.0111 2.19215 13.9509C2.578 15.8907 3.53041 17.6725 4.92894 19.0711C6.32746 20.4696 8.10929 21.422 10.0491 21.8079C11.9889 22.1937 13.9996 21.9957 15.8268 21.2388C17.6541 20.4819 19.2159 19.2002 20.3147 17.5557C21.4135 15.9112 22 13.9778 22 12C22 11.5955 21.7564 11.2309 21.3827 11.0761C21.009 10.9213 20.5789 11.0069 20.2929 11.2929C19.287 12.2988 17.9226 12.864 16.5 12.864C15.0774 12.864 13.713 12.2988 12.7071 11.2929C11.7012 10.287 11.136 8.92261 11.136 7.5C11.136 6.07739 11.7012 4.71304 12.7071 3.70711C12.9931 3.42111 13.0787 2.99099 12.9239 2.61732C12.7691 2.24364 12.4045 2 12 2ZM7.55544 5.34824C8.27036 4.87055 9.05353 4.51389 9.87357 4.28778C9.39271 5.27979 9.13604 6.37666 9.13604 7.5C9.13604 9.45304 9.91189 11.3261 11.2929 12.7071C12.6739 14.0881 14.547 14.864 16.5 14.864C17.6233 14.864 18.7202 14.6073 19.7122 14.1264C19.4861 14.9465 19.1295 15.7296 18.6518 16.4446C17.7727 17.7602 16.5233 18.7855 15.0615 19.391C13.5997 19.9965 11.9911 20.155 10.4393 19.8463C8.88743 19.5376 7.46197 18.7757 6.34315 17.6569C5.21447 16.538 4.4624 15.1126 4.15372 13.5607C3.84504 12.0089 4.00347 10.4003 4.60897 8.93853C5.21447 7.47672 6.23985 6.22729 7.55544 5.34824Z"></path>
+            <path d="M19 2C19.5523 2 20 2.44772 20 3V4H21C21.5523 4 22 4.44772 22 5C22 5.55228 21.5523 6 21 6H20V7C20 7.55228 19.5523 8 19 8C18.4477 8 18 7.55228 18 7V6H17C16.4477 6 16 5.55228 16 5C16 4.44772 16.4477 4 17 4H18V3C18 2.44772 18.4477 2 19 2Z"></path>
+          </svg>
+        </button>
+        <button class="btn-icon btn-nav-toggle mobile-only" id="btnNavToggle" type="button" aria-label="切换导航">
+          <div class="hamburger" id="hamburger">
+            <span class="hamburger__line hamburger__line--top"></span>
+            <span class="hamburger__line hamburger__line--bottom"></span>
+          </div>
+        </button>
+      </div>
+
+    </div>
+  </div>
+</header>
+
+
+<div class="header-spacer"></div>
+
+<script>
+(function(){
+  var btn = document.getElementById('btnNavToggle');
+  var nav = document.getElementById('sectionBar');
+  var hamburger = document.getElementById('hamburger');
+  if (btn && nav) {
+    btn.addEventListener('click', function(){
+      nav.classList.toggle('top-bar__nav--open');
+      if (hamburger) hamburger.classList.toggle('is-active');
+    });
+    nav.querySelectorAll('.nav-item').forEach(function(item){
+      item.addEventListener('click', function(){
+        nav.classList.remove('top-bar__nav--open');
+        if (hamburger) hamburger.classList.remove('is-active');
+      });
+    });
+  }
+
+  var root = document.documentElement;
+  var applyTheme = function(theme, persist){
+    if (theme === 'light') {
+      root.classList.add('theme-light');
+    } else {
+      root.classList.remove('theme-light');
+    }
+    if (persist) {
+      try { localStorage.setItem('flavor-theme', theme); } catch (e) {}
+    }
+  };
+  document.querySelectorAll('.theme-toggle').forEach(function(el){
+    el.addEventListener('click', function(){
+      applyTheme(root.classList.contains('theme-light') ? 'dark' : 'light', true);
+    });
+  });
+})();
+</script>
+
+  <main class="site-main" role="main">
+    
+<article class="article-container">
+  <header class="article-header">
+    <h1 class="article-title">服务器配置文件server.properties配置教程</h1>
+    <div class="article-meta">
+      
+      <span class="article-meta__item">2026-11-29</span>
+      
+      <span class="article-meta__sep">·</span>
+      <span class="article-meta__item">28 分钟阅读</span>
+      
+    </div>
+    
+    <div class="article-header__tags">
+      
+      <a href="/tag/minecraft/" class="tag-pill tag-pill--sm">Minecraft</a>
+      
+    </div>
+    
+  </header>
+
+  
+  <div class="article-feature">
+    <img src="https://cloud.chenyijssj.cn/view.php?hash=848815f28570ad7f518ea05ebd9c6fa9&amp;type=png" alt="服务器配置文件server.properties配置教程" />
+  </div>
+  
+
+  <div class="article-content">
+    <p><code>server.properties</code> 是储存多人游戏（Minecraft或Minecraft Classic）服务器所有设置的文件。</p>
+<!-- more -->
+<p>在编辑 <code>server.properties</code> 时，行之间的顺序可以打乱，但<strong>文件结构不能改变</strong>。每一行的等号之前的文本为变量名，你不应该修改这些内容。等号后面为变量的值，你可以按照规则自行编辑。以 <code>#</code> 开头的行为注释，添加、修改或移除注释行不会对游戏造成影响。</p>
+<p>保存了 <code>server.properties</code> 的更改之后，<strong>服务端必须重新启动</strong>才能使更改生效，另一种选择是在服务器控制台或游戏中使用 <code>/reload</code> 命令重新加载，这也能获得同样的效果。</p>
+<p>如果 <code>server.properties</code> 文件未列出下文中所有的属性（例如服务端版本更新加入新属性，或该文件还未创建），那么服务器在启动时会<strong>重写</strong> <code>server.properties</code> 补全缺失的属性，并将缺失的属性值设为默认值。</p>
+<p>尽管有扩展名，<code>server.properties</code> 文件只是一个普通的 <strong>UTF-8 编码文本文件</strong>，因此可以使用任何文本编辑器进行编辑，比如 Windows 上的记事本、macOS 上的 TextEdit 或者 Linux 上的 nano 和 vim。</p>
+<h1 id="java">JAVA版</h1>
+<p>如果 <code>server.properties</code> 文件未列出下文中所有的属性（例如服务端版本更新加入新属性，或该文件还未创建），那么服务器在启动时会重写 <code>server.properties</code> 补全缺失的属性，并将缺失的属性值设为默认值。</p>
+<h2 id="heading">服务器属性</h2>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>类型</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>accepts-transfers</code></td>
+<td>布尔值</td>
+<td><code>false</code></td>
+<td>允许服务端接受以 Transfer 数据包作为登录请求的传入连接。<br>- <code>false</code> - 不接受 Transfer 数据包登录。<br>- <code>true</code> - 接受 Transfer 数据包登录。</td>
+</tr>
+<tr>
+<td><code>allowed-connection-ids</code>[新增：JE 26.4]</td>
+<td>字符串</td>
+<td>空白</td>
+<td>限制连接到服务器所需要使用的 ID，以逗号分隔。<br>如果非空，服务器会检查 <code>minecraft:intention</code> 数据包中的 <code>_id</code> 值，如果值不在列表内，则拒绝连接。该检查会同时作用于服务端列表查询和登录数据包，因此 <code>_id</code> 字段不匹配的用户既不能看到服务器状态，也不能登录。</td>
+</tr>
+<tr>
+<td><code>allow-flight</code></td>
+<td>布尔值</td>
+<td><code>false</code></td>
+<td>允许玩家在安装添加飞行功能的 mod 前提下在生存模式下飞行。<br>允许飞行可能会使恶意破坏者更加常见，因为此设定会使他们更容易达成目的。在创造模式下无作用。<br>- <code>false</code> - 不允许飞行。悬空超过 5 秒的玩家会被踢出服务器。<br>- <code>true</code> - 允许飞行。玩家得以使用任何能飞行的 mod 飞行。</td>
+</tr>
+<tr>
+<td><code>broadcast-console-to-ops</code></td>
+<td>布尔值</td>
+<td><code>true</code></td>
+<td>向所有在线 OP 发送所执行命令的输出。</td>
+</tr>
+<tr>
+<td><code>broadcast-rcon-to-ops</code></td>
+<td>布尔值</td>
+<td><code>true</code></td>
+<td>向所有在线 OP 发送通过 RCON 执行的命令的输出。</td>
+</tr>
+<tr>
+<td><code>bug-report-link</code></td>
+<td>字符串</td>
+<td>空白</td>
+<td>服务器“报告服务器漏洞”的 URL。<br>比如由于数据包处理错误导致断开连接，则在界面上显示用于引导玩家前往提交错误报告或获取帮助的地方。<br>此字段应包含格式正确的 URL。</td>
+</tr>
+<tr>
+<td><code>chat-spam-threshold-seconds</code></td>
+<td>整数[需要更多信息]</td>
+<td><code>10</code></td>
+<td>设置服务器踢出过于频繁地发送聊天消息的玩家的频率阈值。玩家每发送一条聊天消息，计数器的值增加 1；每经过 1 游戏刻（0.05 秒），计数器的值减少 1⁄20。当计数器的值超过此处设置的值时，服务器将会踢出玩家。<br>设置为 <code>0</code> 表示无限制。</td>
+</tr>
+<tr>
+<td><code>command-spam-threshold-seconds</code></td>
+<td>整数[需要更多信息]</td>
+<td><code>10</code></td>
+<td>设置服务器踢出过于频繁地发送命令的玩家的频率阈值。玩家每发送一条命令，计数器的值增加 1；每经过 1 游戏刻（0.05 秒），计数器的值减少 1⁄20。当计数器的值超过此处设置的值时，服务器将会踢出玩家。<br>设置为 <code>0</code> 表示无限制。</td>
+</tr>
+<tr>
+<td><code>difficulty</code></td>
+<td>字符串</td>
+<td><code>easy</code></td>
+<td>定义服务器的游戏难度（例如生物对玩家造成的伤害，饥饿和中毒对玩家的影响方式等）。<br>如果设置了旧的数字 ID，则会自动转化为英文的难度名称。<br>- <code>peaceful</code> (0) - 和平<br>- <code>easy</code> (1) - 简单<br>- <code>normal</code> (2) - 普通<br>- <code>hard</code> (3) - 困难</td>
+</tr>
+<tr>
+<td><code>enable-code-of-conduct</code></td>
+<td>布尔值</td>
+<td><code>false</code></td>
+<td>当为 <code>true</code> 时，服务器会在与 <code>server.properties</code> 同级的 <code>codeofconduct</code> 文件夹中查找行为准则文件。<br>其中的文件名格式应为 <code>&lt;语言代码&gt;.txt</code>，服务器将显示与玩家使用语言相匹配的行为准则。若该语言不存在，则会使用美式英语。若均不存在，则会使用任意语言。</td>
+</tr>
+<tr>
+<td><code>enable-legacy-status</code>[新增：JE 26.4]</td>
+<td>布尔值</td>
+<td><code>true</code></td>
+<td>是否启用 Java 版 1.7 之前的服务器状态与 ping 处理协议。<br>需将 <code>enable-status</code> 设为 <code>true</code> 方能起效。</td>
+</tr>
+<tr>
+<td><code>enable-jmx-monitoring</code></td>
+<td>布尔值</td>
+<td><code>false</code></td>
+<td>暴露一个具有对象名 <code>net.minecraft.server:type=Server</code> 的 MBean 和两个属性 <code>averageTickTime</code> 和 <code>tickTimes</code> 用于暴露以毫秒为单位的 tick 时间。<br>为了启用 JRE 的 JMX，你需要添加在此处所述的一些 JVM 标志。</td>
+</tr>
+<tr>
+<td><code>enable-query</code></td>
+<td>布尔值</td>
+<td><code>false</code></td>
+<td>允许使用 GameSpy4 协议的服务器监听器。用于获取服务器信息。</td>
+</tr>
+<tr>
+<td><code>enable-rcon</code></td>
+<td>布尔值</td>
+<td><code>false</code></td>
+<td>是否允许远程访问服务器控制台。<br>由于 RCON 协议传输数据时没有加密，所以不建议把 RCON 暴露在互联网上。RCON 客户端和服务端交换的所有数据（包括 RCON 密码）都会泄露给正在监听此连接的人。</td>
+</tr>
+<tr>
+<td><code>enable-status</code></td>
+<td>布尔值</td>
+<td><code>true</code></td>
+<td>使服务器在服务器列表中看起来是“在线”的。</td>
+</tr>
+<tr>
+<td><code>enforce-secure-profile</code></td>
+<td>布尔值</td>
+<td><code>true</code></td>
+<td>要求玩家必须具有 Mojang 签名的公钥才能进入服务器。启用此选项也会阻止玩家发送未签名的聊天消息。<br>- <code>true</code> - 不具有 Mojang 签名的公钥的玩家不能进入服务器。<br>- <code>false</code> - 不具有 Mojang 签名的公钥的玩家也可进入服务器。</td>
+</tr>
+<tr>
+<td><code>enforce-whitelist</code></td>
+<td>布尔值</td>
+<td><code>false</code></td>
+<td>在服务器上强制执行白名单。<br>当启用后，不在白名单（前提是启用）中的用户将在服务器重新加载白名单文件后从服务器踢出。<br>- <code>true</code> - 不在白名单上的用户会被踢出。<br>- <code>false</code> - 不在白名单上的在线用户不会被踢出。</td>
+</tr>
+<tr>
+<td><code>entity-broadcast-range-percentage</code></td>
+<td>整数（10-1000）</td>
+<td><code>100</code></td>
+<td>此选项控制实体需要距离玩家有多近才会将数据包发送给客户端。更高的数值意味着实体可以在更远的地方就被渲染，同时也可能提高增加延迟的概率。<br>这个值是以默认值的百分比来表示的。例如：将此值设为 <code>50</code>，表示将渲染正常情况下一半距离以内的生物。<br>此功能模仿了客户端视频设置中的功能，而不像客户端的渲染距离设置一样只能在服务器设置的限制下调整渲染距离。</td>
+</tr>
+<tr>
+<td><code>force-gamemode</code></td>
+<td>布尔值</td>
+<td><code>false</code></td>
+<td>强制玩家加入时为默认游戏模式。<br>- <code>false</code> - 玩家将以退出前的游戏模式加入<br>- <code>true</code> - 玩家总是以默认游戏模式加入</td>
+</tr>
+<tr>
+<td><code>function-permission-level</code></td>
+<td>整数（1-4）</td>
+<td><code>2</code></td>
+<td>设定函数解析时的权限等级。</td>
+</tr>
+<tr>
+<td><code>gamemode</code></td>
+<td>字符串</td>
+<td><code>survival</code></td>
+<td>定义默认游戏模式。<br>如果值是旧用的数字，会静默转换为对应游戏模式的英文名称。<br>- <code>survival</code> (0) - 生存模式<br>- <code>creative</code> (1) - 创造模式<br>- <code>adventure</code> (2) - 冒险模式<br>- <code>spectator</code> (3) - 旁观模式</td>
+</tr>
+<tr>
+<td><code>generate-structures</code></td>
+<td>布尔值</td>
+<td><code>true</code></td>
+<td>定义是否能生成结构（例如村庄）。<br>- <code>false</code> - 新生成的区块中将不包含结构。<br>- <code>true</code> - 新生成的区块中将包含结构。<br>注：由于刷怪房和沙漠水井在技术上属于地物，因而即使此项设为 <code>false</code>，其仍然会生成。</td>
+</tr>
+<tr>
+<td><code>generator-settings</code></td>
+<td>字符串</td>
+<td><code>{}</code></td>
+<td>本属性用于自定义世界的生成。详见超平坦世界和自定义了解正确的设定及例子。</td>
+</tr>
+<tr>
+<td><code>hardcore</code></td>
+<td>布尔值</td>
+<td><code>false</code></td>
+<td>如果设为 <code>true</code>，服务器难度的设置会被忽略并且设为 <code>hard</code>（困难），玩家在死后会自动切换至旁观模式。</td>
+</tr>
+<tr>
+<td><code>hide-online-players</code></td>
+<td>布尔值</td>
+<td><code>false</code></td>
+<td>如果设为 <code>true</code>，服务端在响应客户端状态请求时不会返回在线玩家列表。</td>
+</tr>
+<tr>
+<td><code>initial-disabled-packs</code></td>
+<td>字符串</td>
+<td>空白</td>
+<td>需要在创建世界过程中禁用的数据包名称，以逗号分隔。</td>
+</tr>
+<tr>
+<td><code>initial-enabled-packs</code></td>
+<td>字符串</td>
+<td><code>vanilla</code></td>
+<td>需要在创建世界过程中启用的数据包名称，以逗号分隔。特别地，功能数据包必须在此指定才能生效。</td>
+</tr>
+<tr>
+<td><code>level-name</code></td>
+<td>字符串</td>
+<td><code>world</code></td>
+<td>“<code>level-name</code>”的值将作为世界名称及其文件夹名。你也可以把你已生成的世界存档复制过来，然后让这个值与那个文件夹的名字保持一致，服务器就可以载入该存档。<br>部分字符，例如 <code>'</code>（单引号）可能需要在前面加反斜杠号 <code>\</code> 才能被正常应用。</td>
+</tr>
+<tr>
+<td><code>level-seed</code></td>
+<td>字符串</td>
+<td>空白</td>
+<td>设置种子。</td>
+</tr>
+<tr>
+<td><code>level-type</code></td>
+<td>字符串</td>
+<td><code>minecraft:normal</code></td>
+<td>使用世界预设 ID，确定地图所生成的类型。<br>使用世界预设 ID 时，需要在其中的“<code>:</code>”前加“<code>\</code>”转义。原版世界预设 ID 可以省略其前面的“<code>minecraft:</code>”（即命名空间）。<br>- <code>minecraft:normal</code> - 默认。<br>- <code>minecraft:flat</code> - 超平坦，可用 <code>generator-settings</code> 修改。<br>- <code>minecraft:large_biomes</code> - 巨型生物群系。<br>- <code>minecraft:amplified</code> - 放大化。<br>- <code>minecraft:single_biome_surface</code> - 单一生物群系，可用 <code>generator-settings</code> 修改。</td>
+</tr>
+<tr>
+<td><code>log-ips</code></td>
+<td>布尔值</td>
+<td><code>true</code></td>
+<td>是否在有新玩家加入游戏时，在服务器日志中记录其 IP 地址。<br>- <code>true</code> - 在日志中记录新加入玩家的 IP 地址。<br>- <code>false</code> - 在日志中隐藏新加入玩家的 IP 地址。</td>
+</tr>
+<tr>
+<td><code>management-server-enabled</code></td>
+<td>布尔值</td>
+<td><code>false</code></td>
+<td>用于控制是否启用 Minecraft 服务器管理协议。</td>
+</tr>
+<tr>
+<td><code>management-server-host</code></td>
+<td>字符串</td>
+<td><code>localhost</code></td>
+<td>用于设置 Minecraft 服务器管理协议监听的主机。</td>
+</tr>
+<tr>
+<td><code>management-server-port</code></td>
+<td>整数</td>
+<td><code>0</code></td>
+<td>用于设置 Minecraft 服务器管理协议监听的端口号。</td>
+</tr>
+<tr>
+<td><code>max-chained-neighbor-updates</code></td>
+<td>整数[需要更多信息]</td>
+<td><code>1000000</code></td>
+<td>限制连锁方块更新的数量，超过此数量的连锁方块更新会被跳过，若为负数则无限制。</td>
+</tr>
+<tr>
+<td><code>max-players</code></td>
+<td>整数（0-2147483647）</td>
+<td><code>20</code></td>
+<td>服务器同时能容纳的最大玩家数量。请注意，在线玩家越多，对服务器造成的负担也就越大。同样注意，服务器的 OP 具有在人满的情况下强行进入服务器的能力：找到在服务器根目录下叫 <code>ops.json</code> 的文件并打开，将需要此能力的 OP 下的 <code>bypassesPlayerLimit</code> 选项设置为 <code>true</code> 即可（默认值为 <code>false</code>），这意味着 OP 将不需要在服务器人满时等待有玩家离开后再加入。过大的数值会使客户端显示的玩家列表崩坏。</td>
+</tr>
+<tr>
+<td><code>max-tick-time</code></td>
+<td>整数（0–(263 - 1)）</td>
+<td><code>60000</code></td>
+<td>设置每个 tick 花费的最大毫秒数。超过该毫秒数时，服务器 watchdog 插件将停止服务器程序并附带上信息：服务器的一个 tick 花费了 60.00 秒（最长也应该只有 0.05 秒）；判定服务器已崩溃，它将被强制关闭。遇到这种情况的时候，它会调用 <code>System.exit(1)</code>。<br>- <code>-1</code> - 完全禁用 watchdog 插件（这个禁用选项在 14w32a 快照中添加）</td>
+</tr>
+<tr>
+<td><code>max-world-size</code></td>
+<td>整数（1-29999984）</td>
+<td><code>29999984</code></td>
+<td>设置可让世界边界获得的最大半径值，单位为方块。通过成功执行的命令能把世界边界设置得更大，但不会超过这里设置的最大方块限制。如果设置的 <code>max-world-size</code> 超过默认值的大小，那将不会起任何效果。<br>例如：<br>- 设置 <code>max-world-size</code> 为 <code>1000</code> 将会有 2000×2000 的地图边界。<br>- 设置 <code>max-world-size</code> 为 <code>4000</code> 将会有 8000×8000 的地图边界。</td>
+</tr>
+<tr>
+<td><code>motd</code></td>
+<td>字符串</td>
+<td><code>A Minecraft Server</code></td>
+<td>本属性值是玩家客户端的多人游戏服务器列表中显示的服务器信息，显示于名称下方。<br>MOTD 支持样式代码。<br>MOTD 支持特殊符号，比如“♥”。然而，这些符号需要转换为 Unicode 转义字符。你可以在这里找到一个转换器。<br>如果 MOTD 超过 59 个字符，服务器列表很可能会返回“通讯错误”。</td>
+</tr>
+<tr>
+<td><code>network-compression-threshold</code></td>
+<td>整数</td>
+<td><code>256</code></td>
+<td>默认会允许 n-1 字节的数据包正常发送，如果数据包为 n 字节或更大时会进行压缩。所以，更低的数值会使得更多的数据包被压缩，但是如果被压缩的数据包字节太小将反而使压缩后字节更大。<br>- <code>-1</code> - 完全禁用数据包压缩。<br>- <code>0</code> - 压缩全部数据包。<br>注：以太网规范要求把小于 64 字节的数据包填充为 64 字节。因此，设置一个低于 64 的值可能没有什么好处。也不推荐让设置的值超过 MTU（通常为 1500 字节）。</td>
+</tr>
+<tr>
+<td><code>online-mode</code></td>
+<td>布尔值</td>
+<td><code>true</code></td>
+<td>是否启用在线验证。<br>- <code>true</code> - 启用在线验证，此时只有正版玩家才可加入。<br>- <code>false</code> - 禁用在线验证，此时离线玩家也可加入。</td>
+</tr>
+<tr>
+<td><code>op-permission-level</code></td>
+<td>整数（1-4）</td>
+<td><code>4</code></td>
+<td>设定使用 <code>/op</code> 命令时添加管理员时的默认权限等级。</td>
+</tr>
+<tr>
+<td><code>pause-when-empty-seconds</code></td>
+<td>整数</td>
+<td><code>60</code></td>
+<td>服务器在没有玩家在线指定秒数后自动停止计算。设置为负数则不会自动停止计算。</td>
+</tr>
+<tr>
+<td><code>player-idle-timeout</code></td>
+<td>整数</td>
+<td><code>0</code></td>
+<td>如果不为 <code>0</code>，服务器将在玩家的空闲时间达到设置的时间（单位为分钟）时将玩家踢出服务器<br>注：当服务器接受到下列数据包之一时将会重置空闲时间：<br>- 点击窗口<br>- 附魔物品<br>- 更新告示牌<br>- 玩家挖掘方块<br>- 放置方块<br>- 更换拿着的物品<br>- 动画（挥动手臂等）<br>- 实体动作<br>- 客户端状态<br>- 聊天信息<br>- 使用实体</td>
+</tr>
+<tr>
+<td><code>prevent-proxy-connections</code></td>
+<td>布尔值</td>
+<td><code>false</code></td>
+<td>开启此选项后，服务器会将玩家加入服务器时使用的 IP 地址发送给 Mojang 验证服务器，若玩家加入服务器时使用的 IP 地址与连接验证服务器的不同[需要更多信息]，则会验证不通过。<br>- <code>true</code> - 启用。服务器将会禁止玩家使用虚拟专用网络或代理。<br>- <code>false</code> - 禁用。服务器将不会禁止玩家使用虚拟专用网络或代理。</td>
+</tr>
+<tr>
+<td><code>query.port</code></td>
+<td>整数（1-65534）</td>
+<td><code>25565</code></td>
+<td>设置监听服务器的端口号（参见 <code>enable-query</code>）。</td>
+</tr>
+<tr>
+<td><code>rate-limit</code></td>
+<td>整数</td>
+<td><code>0</code></td>
+<td>设置玩家被踢出服务器前，可以发送的数据包数量。<br>设置为 <code>0</code> 表示关闭此功能。</td>
+</tr>
+<tr>
+<td><code>rcon.password</code></td>
+<td>字符串</td>
+<td>空白</td>
+<td>设置 RCON 远程访问的密码（参见 <code>enable-rcon</code>）。RCON：能允许其他应用程序通过互联网与 Minecraft 服务器连接并交互的远程控制台协议。</td>
+</tr>
+<tr>
+<td><code>rcon.port</code></td>
+<td>整数（1-65534)</td>
+<td><code>25575</code></td>
+<td>设置 RCON 远程访问的端口号。</td>
+</tr>
+<tr>
+<td><code>region-file-compression</code></td>
+<td>字符串</td>
+<td><code>deflate</code></td>
+<td>设置区域文件压缩算法。<br>- <code>deflate</code> - 区域文件使用 Deflate 算法压缩（存档体积最小，效率最低）。<br>- <code>lz4</code> - 区域文件使用 LZ4 算法压缩（兼顾存档体积和效率）。<br>- <code>none</code> - 区域文件不进行压缩（存档体积最大，除非硬盘速度很低，否则效率最高）。</td>
+</tr>
+<tr>
+<td><code>require-resource-pack</code></td>
+<td>布尔值</td>
+<td><code>false</code></td>
+<td>当此选项启用（设为 <code>true</code>）时，玩家会被提示作出选择（是否启用服务器资源包）。如果玩家拒绝则会被服务器断开连接。<br>但是，若玩家使用 Linux 系统加入服务器，游戏目录内的 <code>server-resource-packs</code> 没有写权限，则会提示“无法应用服务器资源包”“所有依赖自定义资源包的功能都有可能不按预期工作”，并提示玩家“继续”或“取消”。若玩家选择“继续”，则仍可在此服务器中游戏。</td>
+</tr>
+<tr>
+<td><code>resource-pack</code></td>
+<td>字符串</td>
+<td>空白</td>
+<td>可选选项，可输入指向一个资源包的 URI。玩家可选择是否使用该资源包。<br>注意若该值含 <code>:</code> 和 <code>=</code> 字符，需要在其前加上反斜线（<code>\</code>），例如 <code>http\://somedomain.com/somepack.zip?someparam\=somevalue</code> 资源包大小理应不能超过<br>- 50 MiB（1.15-pre5 前）<br>- 100 MiB（1.15-pre5 到 1.18-pre8）<br>- 250 MiB（1.18-rc1 起）<br>注意，下载成功或失败由客户端记录，而非服务器。</td>
+</tr>
+<tr>
+<td><code>resource-pack-id</code></td>
+<td>UUID</td>
+<td>空白</td>
+<td>可选，<code>resource-pack</code> 指定的资源包的 UUID，用于客户端标识资源包。</td>
+</tr>
+<tr>
+<td><code>resource-pack-prompt</code></td>
+<td>字符串</td>
+<td>空白</td>
+<td>可选，用于在使用 <code>require-resource-pack</code> 时在资源包提示界面显示自定义信息。<br>与聊天组件语法一致，可以包含多行文本。</td>
+</tr>
+<tr>
+<td><code>resource-pack-sha1</code></td>
+<td>字符串</td>
+<td>空白</td>
+<td>资源包的 SHA-1 值，必须为小写十六进制，建议填写它，因为它用于验证资源包的完整性。<br>注：如果资源包的 SHA-1 值不与此处填写的值匹配，则会在日志中显示一条警告消息：“Invalid sha1 for resource-pack-sha1（resource-pack-sha1 中的 sha1 值无效）”。</td>
+</tr>
+<tr>
+<td><code>server-ip</code></td>
+<td>字符串</td>
+<td>空白</td>
+<td>将服务器与一个特定 IP 绑定。强烈建议留空该属性值！<br>留空，或是填入你想让服务器绑定（监听）的 IP。</td>
+</tr>
+<tr>
+<td><code>server-port</code></td>
+<td>整数（1-65534）</td>
+<td><code>25565</code></td>
+<td>改变服务器（监听的）端口号。如果服务器在使用 NAT 的网络中运行，该端口必须被转发（在你有家用路由器/防火墙的前提下）。</td>
+</tr>
+<tr>
+<td><code>simulation-distance</code></td>
+<td>整数（3-32）</td>
+<td><code>10</code></td>
+<td>设置服务端可更新实体范围的最大值（模拟距离），即玩家各个方向上的区块数量（是以玩家为中心的半径，不是直径）。超出此范围的实体不会被更新，对玩家也不可见。<br>默认/推荐设置为 <code>10</code>，如果有严重卡顿的话，减少该数值。</td>
+</tr>
+<tr>
+<td><code>spawn-protection</code></td>
+<td>整数</td>
+<td><code>16</code></td>
+<td>通过将该值进行 <code>2x+1</code> 的运算来决定出生点保护区域的边长。例如，设置为 <code>1</code> 会保护以出生点为中心的 3×3 方块的区域。如果服务器没有管理员，出生点保护不生效。设置为 <code>0</code> 或负数会禁用出生点保护。</td>
+</tr>
+<tr>
+<td><code>status-contact-details</code>[新增：JE 26.4]</td>
+<td>字符串</td>
+<td>空白</td>
+<td>提供联系服务器所有者的方式。虽然没有格式限制，但是其意图是提供人类可读的信息。</td>
+</tr>
+<tr>
+<td><code>status-heartbeat-interval</code></td>
+<td>整数</td>
+<td><code>0</code></td>
+<td>控制管理服务器向已连接的客户端发送心跳通知的间隔。设置为 <code>0</code> 会禁用此功能。<br>参见：Minecraft 服务器管理协议</td>
+</tr>
+<tr>
+<td><code>sync-chunk-writes</code></td>
+<td>布尔值</td>
+<td><code>true</code></td>
+<td>启用后区块文件以同步模式写入。</td>
+</tr>
+<tr>
+<td><code>text-filtering-config</code></td>
+<td>字符串</td>
+<td>空白</td>
+<td>服务器中屏蔽文本的配置，应为一个 JSON 对象，所有的“<code>:</code>”前均需要加“<code>\</code>”转义。<br>仅在 Realms 内部使用，且未在更新博文中被提及。</td>
+</tr>
+<tr>
+<td><code>text-filtering-version</code></td>
+<td>整数</td>
+<td><code>0</code></td>
+<td>服务器中屏蔽文本的版本。<br>- <code>0</code> - 旧版格式<br>- <code>1</code> - 新版格式<br>其他版本会无法加载屏蔽文本系统。</td>
+</tr>
+<tr>
+<td><code>use-native-transport</code></td>
+<td>布尔值</td>
+<td><code>true</code></td>
+<td>是否使用针对 Linux 平台的数据包收发优化。这可以提升 Linux 上服务器的性能。<br>- <code>true</code> - 启用。启用 Linux 数据包收发优化。<br>- <code>false</code> - 禁用。禁用 Linux 数据包收发优化。</td>
+</tr>
+<tr>
+<td><code>view-distance</code></td>
+<td>整数（3-32）</td>
+<td><code>10</code></td>
+<td>设置服务端发送给客户端的世界数据量，也就是设置玩家各个方向上的区块数量（是以玩家为中心的半径，不是直径）。它决定了服务端的可视距离。（另见渲染距离）<br>默认/推荐设置为 <code>10</code>，如果有严重卡顿的话，减少该数值。</td>
+</tr>
+<tr>
+<td><code>white-list</code></td>
+<td>布尔值</td>
+<td><code>true</code></td>
+<td>启用服务器的白名单。<br>当启用时，只有白名单上的用户才能连接服务器。白名单主要用于私人服务器，例如提供给相识的朋友、通过应用流程谨慎选择的陌生人等。<br>- <code>false</code> - 不使用白名单。<br>- <code>true</code> - 从 <code>whitelist.json</code> 文件加载白名单。<br>注：OP 会自动被视为在白名单上，所以无需再将 OP 加入白名单。</td>
+</tr>
+</tbody>
+</table>
+<h1 id="heading-1">基岩版</h1>
+<table>
+<thead>
+<tr>
+<th>属性名称</th>
+<th>类型</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>server-name</td>
+<td>字符串</td>
+<td>Dedicated Server</td>
+<td>作为服务器在游戏内服务器列表中显示的名称。不能包含分号。</td>
+</tr>
+<tr>
+<td>gamemode</td>
+<td>字符串</td>
+<td>survival</td>
+<td>设定新玩家的游戏模式。survival (0) - 生存模式；creative (1) - 创造模式；adventure (2) - 冒险模式；spectator - 旁观模式。</td>
+</tr>
+<tr>
+<td>force-gamemode</td>
+<td>布尔值</td>
+<td>false</td>
+<td>如果为true，每当玩家加入服务器都会自动将玩家的游戏模式修改为默认的游戏模式。</td>
+</tr>
+<tr>
+<td>difficulty</td>
+<td>字符串</td>
+<td>easy</td>
+<td>设置世界的游戏难度。peaceful (0) - 和平；easy (1) - 简单；normal (2) - 普通；hard (3) - 困难。</td>
+</tr>
+<tr>
+<td>allow-cheats</td>
+<td>布尔值</td>
+<td>false</td>
+<td>用于设置是否允许作弊行为（例如使用命令）。</td>
+</tr>
+<tr>
+<td>max-players</td>
+<td>整数</td>
+<td>10</td>
+<td>设置服务器同时能容纳的最大玩家数量。较高的值可能会影响服务器性能。</td>
+</tr>
+<tr>
+<td>online-mode</td>
+<td>布尔值</td>
+<td>true</td>
+<td>如果为true，服务器会校验加入玩家的Xbox Live认证链以获取可信的XUID。关闭此项时allow-list会被自动禁用——因为无法可靠识别玩家身份；若白名单已开启则服务器会拒绝启动。</td>
+</tr>
+<tr>
+<td>allow-list</td>
+<td>布尔值</td>
+<td>true</td>
+<td>用于设置是否开启白名单。如果为true，则包括管理员在内的所有玩家都要在allowlist.json文件中才能加入服务器。</td>
+</tr>
+<tr>
+<td>server-port</td>
+<td>整数（1-65535）</td>
+<td>19132</td>
+<td>用于设置服务器监听的IPv4端口号。</td>
+</tr>
+<tr>
+<td>server-portv6</td>
+<td>整数（1-65535）</td>
+<td>19133</td>
+<td>用于设置服务器监听的IPv6端口号。</td>
+</tr>
+<tr>
+<td>enable-lan-visibility</td>
+<td>布尔值</td>
+<td>true</td>
+<td>监听并响应正在搜索局域网服务器的客户端。开启此项时，即使server-port和server-portv6被设为非默认端口，服务器仍会绑定默认的局域网端口（19132、19133）。如果不需要局域网发现或同主机运行多个服务器存在端口冲突时可关闭此项。</td>
+</tr>
+<tr>
+<td>view-distance</td>
+<td>至少为5的整数</td>
+<td>32</td>
+<td>用于设置玩家可视距离最大值，单位为区块。较高的值可能会影响服务器性能。</td>
+</tr>
+<tr>
+<td>tick-distance</td>
+<td>整数（4-12）</td>
+<td>4</td>
+<td>用于设置区块加载（tick）的距离，单位为区块。较高的值可能会影响服务器性能。</td>
+</tr>
+<tr>
+<td>player-idle-timeout</td>
+<td>非负整数</td>
+<td>30</td>
+<td>设置空闲玩家被踢出的时间，单位为分钟。设置为0时玩家可以无限挂机。</td>
+</tr>
+<tr>
+<td>allow-player-joining</td>
+<td>布尔值</td>
+<td>true</td>
+<td>默认被注释。设置为false时，玩家无法加入服务器，除非脚本（通过AsyncPlayerJoinBeforeEvent事件）显式允许其加入。</td>
+</tr>
+<tr>
+<td>max-threads</td>
+<td>正整数</td>
+<td>8</td>
+<td>用于设置服务器尝试使用的最大线程数。设置为0或被移除时会使用尽可能多的线程。</td>
+</tr>
+<tr>
+<td>level-name</td>
+<td>字符串</td>
+<td>Bedrock level</td>
+<td>使用或生成的存档名称，每个存档在/worlds中都有单独的文件夹。不能包含分号符号或文件名非法符号（斜杠、换行、回车、制表、换页、反引号、问号、星号、反斜杠、尖括号、竖线、双引号、冒号）。</td>
+</tr>
+<tr>
+<td>level-seed</td>
+<td>字符串</td>
+<td>空白</td>
+<td>为生成的世界设置一个种子。留空将随机选择种子。</td>
+</tr>
+<tr>
+<td>default-player-permission-level</td>
+<td>字符串</td>
+<td>member</td>
+<td>设置新玩家首次加入时将拥有哪种权限。visitor - 访客；member - 成员；operator - 管理员。</td>
+</tr>
+<tr>
+<td>texturepack-required</td>
+<td>布尔值</td>
+<td>false</td>
+<td>如果为true，则要求客户端使用与服务端等同的资源包。</td>
+</tr>
+<tr>
+<td>content-log-file-enabled</td>
+<td>布尔值</td>
+<td>false</td>
+<td>设置是否将内容日志记录至文件。</td>
+</tr>
+<tr>
+<td>content-log-console-output-enabled</td>
+<td>布尔值</td>
+<td>false</td>
+<td>设置是否将内容日志记录至控制台。</td>
+</tr>
+<tr>
+<td>content-log-level</td>
+<td>字符串</td>
+<td>info</td>
+<td>设置最低记录的内容日志级别（error为最高级别）。verbose；info；warning；error。</td>
+</tr>
+<tr>
+<td>compression-threshold</td>
+<td>整数（0-65535）</td>
+<td>1</td>
+<td>决定开始压缩的最小原始网络负载大小。</td>
+</tr>
+<tr>
+<td>compression-algorithm</td>
+<td>字符串</td>
+<td>zlib</td>
+<td>设置网络通信使用的压缩算法。zlib；snappy。</td>
+</tr>
+<tr>
+<td>server-authoritative-movement-strict</td>
+<td>布尔值</td>
+<td>false</td>
+<td>设置为true时对玩家位置的判定更严格，对客户端发来的信息更不宽容，客户端将收到更多的位置纠正。在高延迟下与可移动方块相关的玩家行为会受影响。</td>
+</tr>
+<tr>
+<td>server-authoritative-dismount-strict</td>
+<td>布尔值</td>
+<td>false</td>
+<td>设置为true时对玩家下来（dismount）的位置判定更严格。在高延迟下，客户端的下骑乘位置可能会被纠正。</td>
+</tr>
+<tr>
+<td>server-authoritative-entity-interactions-strict</td>
+<td>布尔值</td>
+<td>false</td>
+<td>设置为true时对实体交互的判定更严格。这会在高延迟下影响玩家与玩家间的互动。</td>
+</tr>
+<tr>
+<td>player-position-acceptance-threshold</td>
+<td>浮点数</td>
+<td>0.5</td>
+<td>服务器与客户端玩家位置之间允许的差异阈值。值越大，服务器越宽容地接受客户端位置（不易触发位置纠正），但超过1.0时会增加放过作弊行为的概率。</td>
+</tr>
+<tr>
+<td>player-movement-action-direction-threshold</td>
+<td>浮点数（0.0-1.0）</td>
+<td>0.85</td>
+<td>玩家攻击方向与视角朝向的差异容忍度。值为1时两者必须完全一致；值为0时两者可以差到90°。</td>
+</tr>
+<tr>
+<td>server-authoritative-block-breaking-pick-range-scalar</td>
+<td>不小于1.0的浮点数</td>
+<td>1.5</td>
+<td>服务器在校验玩家挖掘方块时使用的拾取范围放大系数。</td>
+</tr>
+<tr>
+<td>chat-restriction</td>
+<td>字符串</td>
+<td>None</td>
+<td>设置服务器内的聊天限制。None - 玩家可以自由地聊天；Dropped - 聊天消息会被服务器丢弃，不会发送给其他玩家，同时玩家会收到一条聊天功能已被禁用的消息；Disabled - 除非玩家是管理员，否则不会出现聊天UI，并且不给玩家显示任何信息。</td>
+</tr>
+<tr>
+<td>disable-player-interaction</td>
+<td>布尔值</td>
+<td>false</td>
+<td>如果为true，服务器会通知客户端在与世界交互时忽略其他玩家。此项不是服务端权威的。</td>
+</tr>
+<tr>
+<td>client-side-chunk-generation-enabled</td>
+<td>布尔值</td>
+<td>true</td>
+<td>如果为true，服务器允许客户端在玩家可交互距离之外自行生成可视区块。</td>
+</tr>
+<tr>
+<td>block-network-ids-are-hashes</td>
+<td>布尔值</td>
+<td>true</td>
+<td>如果为true，服务器发送哈希后的方块网络ID，而不是从0开始递增的ID；这种ID更稳定，不会因其他方块的变化而改变。</td>
+</tr>
+<tr>
+<td>disable-persona</td>
+<td>布尔值</td>
+<td>false</td>
+<td>仅供内部使用。</td>
+</tr>
+<tr>
+<td>disable-custom-skins</td>
+<td>布尔值</td>
+<td>false</td>
+<td>是否禁用玩家在市场或游戏资源外自定义的皮肤。</td>
+</tr>
+<tr>
+<td>server-build-radius-ratio</td>
+<td>Disabled或浮点数（0.0-1.0）</td>
+<td>Disabled</td>
+<td>仅在client-side-chunk-generation-enabled为true时生效。设为Disabled时服务器根据情况动态决定生成多少玩家视野；设为浮点比例时按该比例分配，不再考虑客户端硬件能力。</td>
+</tr>
+<tr>
+<td>allow-outbound-script-debugging</td>
+<td>布尔值</td>
+<td>false</td>
+<td>是否允许出站脚本调试。支持脚本调试器connect命令和script-debugger-auto-attach=connect模式。</td>
+</tr>
+<tr>
+<td>allow-inbound-script-debugging</td>
+<td>布尔值</td>
+<td>false</td>
+<td>是否允许入站脚本调试。支持脚本调试器listen命令和script-debugger-auto-attach=listen模式。</td>
+</tr>
+<tr>
+<td>force-inbound-debug-port</td>
+<td>整数（1-65535）</td>
+<td>19144</td>
+<td>默认被注释。锁定入站（侦听）调试器端口；未设置时使用默认值19144。script-debugger-auto-attach=listen模式下需要。</td>
+</tr>
+<tr>
+<td>script-debugger-auto-attach</td>
+<td>字符串</td>
+<td>disabled</td>
+<td>在世界加载时尝试自动连接脚本调试器，要求allow-inbound-script-debugging或allow-outbound-script-debugging为true且配置了对应端口/地址。disabled - 不自动连接；connect - 服务器以连接模式连接到指定端口监听中的调试器；listen - 服务器在指定端口监听调试器以连接模式发起的连接。</td>
+</tr>
+<tr>
+<td>script-debugger-auto-attach-connect-address</td>
+<td>host:port形式</td>
+<td>localhost:19144</td>
+<td>默认被注释。当script-debugger-auto-attach为connect时使用此地址。</td>
+</tr>
+<tr>
+<td>script-debugger-auto-attach-timeout</td>
+<td>整数（0-10）</td>
+<td>0</td>
+<td>默认被注释。世界加载时等待调试器连接的秒数。</td>
+</tr>
+<tr>
+<td>script-debugger-passcode</td>
+<td>字符串</td>
+<td>空白</td>
+<td>默认被注释。VSCode会在连接时询问玩家密码。</td>
+</tr>
+<tr>
+<td>script-watchdog-enable</td>
+<td>布尔值</td>
+<td>true</td>
+<td>默认被注释。是否启用看门狗。</td>
+</tr>
+<tr>
+<td>script-watchdog-enable-exception-handling</td>
+<td>布尔值</td>
+<td>true</td>
+<td>默认被注释。是否通过events.beforeWatchdogTerminate事件启用看门狗异常处理。</td>
+</tr>
+<tr>
+<td>script-watchdog-enable-shutdown</td>
+<td>布尔值</td>
+<td>true</td>
+<td>默认被注释。发生未处理的看门狗异常时是否关闭服务器。</td>
+</tr>
+<tr>
+<td>script-watchdog-hang-exception</td>
+<td>布尔值</td>
+<td>true</td>
+<td>默认被注释。发生卡顿时是否抛出严重异常以中断脚本执行。</td>
+</tr>
+<tr>
+<td>script-watchdog-hang-threshold</td>
+<td>整数</td>
+<td>10000</td>
+<td>默认被注释。单tick卡顿的看门狗判定阈值，单位为毫秒。</td>
+</tr>
+<tr>
+<td>script-watchdog-spike-threshold</td>
+<td>整数</td>
+<td>100</td>
+<td>默认被注释。单tick耗时荆棘的看门狗判定阈值，未设置时禁用此项警告。</td>
+</tr>
+<tr>
+<td>script-watchdog-slow-threshold</td>
+<td>整数</td>
+<td>10</td>
+<td>默认被注释。跨多tick的慢脚本判定阈值，未设置时禁用此项警告。</td>
+</tr>
+<tr>
+<td>script-watchdog-memory-warning</td>
+<td>整数（0-2000）</td>
+<td>100</td>
+<td>默认被注释。脚本累计内存超过该MB阈值时输出内容日志警告，设为0时禁用警告。</td>
+</tr>
+<tr>
+<td>script-watchdog-memory-limit</td>
+<td>整数（0-2000）</td>
+<td>250</td>
+<td>默认被注释。脚本累计内存超过该MB阈值时保存并关闭世界，设为0时禁用此限制。</td>
+</tr>
+<tr>
+<td>diagnostics-capture-auto-start</td>
+<td>布尔值</td>
+<td>false</td>
+<td>默认被注释。世界加载时是否自动启动诊断采集会话。</td>
+</tr>
+<tr>
+<td>diagnostics-capture-max-files</td>
+<td>整数</td>
+<td>5</td>
+<td>默认被注释。诊断采集文件循环前最多保留的文件数量。</td>
+</tr>
+<tr>
+<td>diagnostics-capture-max-file-size</td>
+<td>整数</td>
+<td>2097152</td>
+<td>默认被注释。当前诊断采集文件循环前的最大字节数（默认2MB）。</td>
+</tr>
+<tr>
+<td>disable-client-vibrant-visuals</td>
+<td>布尔值</td>
+<td>false</td>
+<td>默认被注释。如果为true，服务器会通知客户端使用次优画面设置而非灵动视效。</td>
+</tr>
+<tr>
+<td>sentry-rate-limit-window</td>
+<td>非负整数</td>
+<td>60</td>
+<td>默认被注释。限制脚本错误向Sentry提交的时间窗口秒数；设为0时禁用限制。</td>
+</tr>
+<tr>
+<td>sentry-max-events-per-window</td>
+<td>非负整数</td>
+<td>10</td>
+<td>默认被注释。时间窗口内允许向Sentry提交的最大事件数；设为0时禁用Sentry提交。</td>
+</tr>
+<tr>
+<td>enable-profiler</td>
+<td>布尔值</td>
+<td>true</td>
+<td>默认被注释。启用性能分析器以便进行性能分析。</td>
+</tr>
+<tr>
+<td>enable-editor-network-metrics</td>
+<td>布尔值</td>
+<td>true</td>
+<td>默认被注释。启用网络指标收集，以便在调试器中显示实时诊断信息。</td>
+</tr>
+<tr>
+<td>level-type</td>
+<td>字符串</td>
+<td>DEFAULT</td>
+<td>设置生成的世界的类型。FLAT - 平坦；LEGACY - 旧世界类型；DEFAULT - 默认。</td>
+</tr>
+<tr>
+<td>server-authoritative-block-breaking</td>
+<td>布尔值</td>
+<td>true</td>
+<td>自1.21.0起从默认模板中移除（默认行为改为启用）。如果为true，服务器与客户端同步计算挖掘方块的进度，以校验客户端是否真的可以破坏对应方块。</td>
+</tr>
+<tr>
+<td>emit-server-telemetry</td>
+<td>布尔值</td>
+<td>false</td>
+<td>是否发出遥测数据。启用后，有助于游戏开发者改进游戏。</td>
+</tr>
+<tr>
+<td>isHardcore</td>
+<td>布尔值</td>
+<td>false</td>
+<td>设置生成的世界是否启用极限模式。</td>
+</tr>
+<tr>
+<td>language</td>
+<td>字符串</td>
+<td>en_US</td>
+<td>设置服务器使用的语言。服务器输出的文本编码为UTF-8，这可能导致在某些控制台上显示乱码。</td>
+</tr>
+<tr>
+<td>op-permission-level</td>
+<td>整数（0-4）</td>
+<td>1</td>
+<td>设置“玩家权限”屏幕中的“操作员命令”开关已打开的玩家所拥有的权限等级。</td>
+</tr>
+</tbody>
+</table>
+
+  </div>
+
+  
+  <nav class="post-nav">
+    
+    <div class="post-nav-card post-nav-card--empty">
+      <div class="post-nav-card__body">
+        <span class="post-nav-card__label meta-text">上一篇</span>
+        <span class="post-nav-card__empty-text">没有上一篇了~</span>
+      </div>
+    </div>
+    
+    
+    <a href="/post/shi-jian-huan-youyi-qie-fang-man/" class="post-nav-card post-nav-card--next">
+      <div class="post-nav-card__body">
+        <span class="post-nav-card__label meta-text">下一篇</span>
+        <span class="post-nav-card__title">时间还长，一切放慢</span>
+      </div>
+      
+      <div class="post-nav-card__img">
+        <img src="https://cloud.chenyijssj.cn/view.php?hash=1d57e6f6bbe355a4c5ff89c2505321f2&amp;type=png" alt="时间还长，一切放慢" loading="lazy" />
+      </div>
+      
+      <span class="post-nav-card__arrow">&rarr;</span>
+    </a>
+    
+  </nav>
+
+  
+  
+
+
+  
+    <section class="comment-section">
+  <h2 class="comment-section__title">评论</h2>
+  <div id="waline"></div>
+  <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css">
+  <script type="module">
+    import { init } from 'https://unpkg.com/@waline/client@v3/dist/waline.js';
+    init({
+      el: '#waline',
+      serverURL: 'https://comment.chenyijssj.cn/',
+      dark: true,
+      locale: { placeholder: '说点什么吧…' }
+    });
+  </script>
+</section>
+
+  
+
+
+
+</article>
+
+  </main>
+
+  <footer class="site-footer">
+  <div class="footer-inner">
+
+    
+    
+    <nav class="footer-nav" aria-label="页脚导航">
+      
+      <a class="footer-nav__link" href="/">🏠首页</a>
+      
+      <a class="footer-nav__link" href="/memos">✨闪念</a>
+      
+      <a class="footer-nav__link" href="https://chenyijssj.cn/post/MC-download">🌎MC基岩版下载</a>
+      
+      <a class="footer-nav__link" href="/tags">🏷️标签</a>
+      
+      <a class="footer-nav__link" href="/archives">📑归档</a>
+      
+      <a class="footer-nav__link" href="/post/about">👨‍💻关于</a>
+      
+      <a class="footer-nav__link" href="/links">🔗友链</a>
+      
+      <a class="footer-nav__link" href="https://www.travellings.cn/go.html">🚇开往</a>
+      
+    </nav>
+    
+
+    
+    <div class="footer-social">
+      
+      <a class="footer-social__link" href="https://github.com/chenyijssj" target="_blank" rel="noopener noreferrer"
+        aria-label="GitHub">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+        </svg>
+      </a>
+      
+      
+      <a class="footer-social__link" href="https://x.com/CUIEY_CannY" target="_blank" rel="noopener noreferrer"
+        aria-label="Twitter/X">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+        </svg>
+      </a>
+      
+      
+      <a class="footer-social__link" href="/feed.xml" aria-label="RSS">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M6.18 15.64a2.18 2.18 0 110 4.36 2.18 2.18 0 010-4.36zM4 4.44A15.56 15.56 0 0119.56 20h-2.83A12.73 12.73 0 004 7.27V4.44zm0 5.66a9.9 9.9 0 019.9 9.9h-2.83A7.07 7.07 0 004 12.93V10.1z"/>
+        </svg>
+      </a>
+    </div>
+
+    
+    <div class="footer-copyright">
+      <p>&copy; 2026 CannY&#39;s Blog. All rights reserved.</p>
+    </div>
+
+    
+    
+    <div class="footer-custom">
+      Powered by <a href="https://github.com/chenyijssj/chenyijssj.github.io">Github</a>
+    </div>
+    
+
+    
+    <div class="footer-powered">
+      <span>Powered by <a href="https://gridea.pro" target="_blank" rel="noopener noreferrer">Gridea Pro</a></span>
+    </div>
+
+  </div>
+</footer>
+
+  
+  <div class="search-overlay" id="searchOverlay" style="display:none;">
+  <div class="search-modal">
+    <div class="search-header">
+      <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="text" class="search-input" id="searchInput" placeholder="搜索文章..." autocomplete="off" />
+      <span class="search-kbd">&#8984;K</span>
+      <button class="search-close" id="searchClose" type="button" aria-label="关闭搜索">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<script src="/scripts/search.js"></script>
+  
+
+  
+
+  
+
+  
+
+<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: flavor-theme v1.0.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+# CannY's Blog
+
+> 辰逸的博客
+
+## CUIEY
+
+CUIEY团队相关信息
+
+- [时间还长，一切放慢](https://chenyijssj.cn/post/good-bye-rutno/): CUIEY团队退出杭州软柠（RUTNO）科技有限公司
+- [Cuiey团队近期动态与项目进度更新 - 2025年7月27日](https://chenyijssj.cn/post/cuiey-tuan-dui-jin-qi-dong-tai-yu-xiang-mu-jin-du-geng-xin/): CUIEY动态分享
+- [【诈尸式更新】Cuiey の 秽土转生！这次带着服务器，剧情整合包和...新饼？杀回来了！](https://chenyijssj.cn/post/cuiey-chong-jian/): CUIEY团队重建
+- [【LCSIP】CUIEY CSGO优化整合包](https://chenyijssj.cn/post/LCSIP/): CUIEY单机csgo优化整合包
+- [REmcbbs，国内新一代Minecraft论坛](https://chenyijssj.cn/post/remcbbs/): 一个旨在恢复mcbbs优质资源的公益项目
+
+## CannY
+
+关于本人
+
+- [服务器server.properties文件配置教程](https://chenyijssj.cn/post/serverpropertiesi-jiao-cheng/): 服务器server.properties文件配置教程
+
+## 分享
+
+推荐优秀软件，网站
+
+- [【网站推荐】Mac用户自己的Free Online Store——MacWk](https://chenyijssj.cn/post/MacWk/): macos网页应用商店推荐
+- [【音乐软件】LX music（洛雪音乐）最新版使用教程](https://chenyijssj.cn/post/lx-music/): LX music2025年使用教程
+- [【解压软件】Bandizip6.29官方最后一个免费无广版本](https://chenyijssj.cn/post/bandizip/): Windows优秀免费解压工具推荐
+
+## 技术
+
+技术类型知识分享
+
+- [Markdown——高效率标记语言常用教程](https://chenyijssj.cn/post/Markdown/): markdown教程
+
+## Gridea
+
+Gridea默认文章
+
+- [独立博客没有死，正在死的是平庸的博客](https://chenyijssj.cn/post/indie-blog-is-not-dead/): Gridea Pro默认文章
+- [我为什么复活了 Gridea —— 每个想写点什么的人，都值得一个更简单的开始](https://chenyijssj.cn/post/why-i-revived-gridea/): Gridea Pro默认文章
+- [都 2026 年了，我们为什么还要写博客](https://chenyijssj.cn/post/why-we-write/): Gridea Pro默认文章
+- [Gridea主题自定义配置无法修改问题](https://chenyijssj.cn/post/gridea-zhu-ti-pei-zhi-wen-ti/): Gridea主题自定义配置无法修改问题解决方案
+- [Gridea同步失败问题](https://chenyijssj.cn/post/gridea-synchronized-mistake/): Gridea同步失败问题解决方案
+- [Hello Gridea](https://chenyijssj.cn/post/hello-gridea/): 👏 欢迎使用 Gridea ！ ✍️ Gridea 一个静态博客写作客户端。你可以用它来记录你的生活、心情、知识、笔记、创意&hellip; &hellip;
+
+## 其他文章
+
+- [念念不忘，必有回响 —— Gridea Pro，我们回来了](https://chenyijssj.cn/post/hello-gridea-pro/): 你好，欢迎来到 Gridea Pro。 如果你正在读这篇文章，说明你已经迈出了最重要的一步——决定拥有一个属于自己的博客。
+- [Cuiey 团队项目状态更新 - 2025年8月7日](https://chenyijssj.cn/post/cuiey-tuan-dui-xiang-mu-zhuang-tai-geng-xin-2025-nian-8-yue-7-ri/): 服务器稳定运行，整合包持续制作，独立游戏暂缓
